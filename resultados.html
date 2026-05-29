@@ -1,0 +1,115 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resultados</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial;
+    background:linear-gradient(135deg,#111827,#312e81);
+    color:white;
+}
+
+h1{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+}
+
+.numero{
+    font-size:3rem;
+    font-weight:900;
+    color:#fde047;
+}
+
+.operacao{
+    font-size:2rem;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    border:none;
+    background:#ef4444;
+    color:white;
+    padding:15px 30px;
+    border-radius:15px;
+    font-size:1.3rem;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📋 Resultados Sorteados</h1>
+
+<div class="grid" id="grid"></div>
+
+<button onclick="limparResultados()">
+🧹 Limpar Resultados
+</button>
+
+<script>
+
+const historico =
+JSON.parse(localStorage.getItem("bingoPotencias")) || [];
+
+const grid =
+document.getElementById("grid");
+
+historico.forEach(item => {
+
+    grid.innerHTML += `
+
+    <div class="card">
+
+        <div class="numero">
+            ${item.resultado}
+        </div>
+
+        <div class="operacao">
+            ${item.operacao}
+        </div>
+
+    </div>
+
+    `;
+
+});
+
+function limparResultados(){
+
+    localStorage.removeItem("bingoPotencias");
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
+```

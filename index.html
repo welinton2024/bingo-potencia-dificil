@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bingo das Potências</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#1e1b4b,#6d28d9,#be185d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:white;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    text-align:center;
+}
+
+h1{
+    font-size:clamp(2.5rem,5vw,5rem);
+    margin-bottom:25px;
+    font-weight:900;
+}
+
+.painel{
+    background:rgba(255,255,255,0.1);
+    border-radius:30px;
+    padding:30px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.operacao-box{
+    min-height:260px;
+    background:rgba(0,0,0,0.35);
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    margin-top:25px;
+}
+
+#operacao{
+    font-size:clamp(3rem,8vw,7rem);
+    font-weight:900;
+}
+
+.botoes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:35px;
+}
+
+button{
+    border:none;
+    border-radius:20px;
+    padding:18px 35px;
+    font-size:1.4rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.sortear{
+    background:#22c55e;
+}
+
+.limpar{
+    background:#ef4444;
+}
+
+.resultados{
+    background:#3b82f6;
+}
+
+.info{
+    margin-top:25px;
+    font-size:1.4rem;
+}
+
+@media(max-width:700px){
+
+    .operacao-box{
+        min-height:180px;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎯 Bingo das Potências</h1>
+
+    <div class="painel">
+
+        <h2 style="font-size:2rem;">
+            Operação Sorteada
+        </h2>
+
+        <div class="operacao-box">
+
+            <div id="operacao">
+                Clique em Sortear
+            </div>
+
+        </div>
+
+        <div class="botoes">
+
+            <button class="sortear" onclick="sortear()">
+                🎲 Sortear
+            </button>
+
+            <button class="limpar" onclick="limpar()">
+                🧹 Limpar
+            </button>
+
+            <button class="resultados" onclick="abrirResultados()">
+                📋 Resultados
+            </button>
+
+        </div>
+
+        <div class="info" id="contador">
+            Sorteados: 0 / 75
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const operacoes = {
+
+1:["2⁵ - 31","3⁴ - 80","11² - 120"], 2:["6³ - 214","5³ - 123","10² - 98"], 3:["4³ - 61","10² - 97","12² - 141"], 4:["3³ - 23","11² - 117","9² - 77"], 5:["2⁴ - 11","8² - 59","7² - 44"], 6:["3⁴ - 75","12² - 138","10² - 94"], 7:["4³ - 57","9² - 74","11² - 114"], 8:["2³ + 0","7² - 41","10² - 92"], 9:["5² - 16","11² - 112","8² - 55"], 10:["6² - 26","3⁴ - 71","12² - 134"], 11:["4² - 5","10² - 89","7² - 38"], 12:["5³ - 113","8² - 52","11² - 109"], 13:["3³ - 14","12² - 131","9² - 68"], 14:["2⁵ - 18","9² - 67","10² - 86"], 15:["4³ - 49","11² - 106","8² - 49"], 16:["5² - 9","10² - 84","12² - 128"], 17:["2⁷ - 111","8² - 47","7² - 32"], 18:["6² - 18","12² - 126","11² - 103"], 19:["7² - 30","9² - 62","10² - 81"], 20:["4³ - 44","11² - 101","8² - 44"], 21:["2⁴ + 5","10² - 79","12² - 123"], 22:["3³ - 5","8² - 42","11² - 99"], 23:["6³ - 193","12² - 121","9² - 58"], 24:["7² - 25","9² - 57","10² - 76"], 25:["4³ - 39","11² - 96","8² - 39"], 26:["5³ - 99","10² - 74","12² - 118"], 27:["2⁵ - 5","8² - 37","7² - 22"], 28:["6² - 8","12² - 116","11² - 93"], 29:["7² - 20","9² - 52","10² - 71"], 30:["4³ - 34","11² - 91","8² - 34"], 31:["5² + 6","10² - 69","12² - 113"], 32:["2⁷ - 96","8² - 32","7² - 17"], 33:["6² - 3","12² - 111","9² - 48"], 34:["7² - 15","9² - 47","10² - 66"], 35:["4³ - 29","11² - 86","8² - 29"], 36:["2⁶ - 28","10² - 64","12² - 108"], 37:["3⁴ - 44","8² - 27","7² - 12"], 38:["6³ - 178","12² - 106","9² - 43"], 39:["7² - 10","9² - 42","10² - 61"], 40:["4³ - 24","11² - 81","8² - 24"], 41:["5² + 16","10² - 59","12² - 103"], 42:["2⁵ + 10","8² - 22","7² - 7"], 43:["6² + 7","12² - 101","9² - 38"], 44:["7² - 5","9² - 37","10² - 56"], 45:["4³ - 19","11² - 76","8² - 19"], 46:["5³ - 79","10² - 54","12² - 98"], 47:["2⁶ - 17","8² - 17","7² + 0"], 48:["6² + 12","12² - 96","9² - 33"], 49:["7² + 0","9² - 32","10² - 51"], 50:["4³ - 14","11² - 71","8² - 14"], 51:["5² + 26","10² - 49","12² - 93"], 52:["2⁷ - 76","8² - 12","7² + 3"], 53:["6² + 17","12² - 91","9² - 28"], 54:["7² + 5","9² - 27","10² - 46"], 55:["4³ - 9","11² - 66","8² - 9"], 56:["5³ - 69","10² - 44","12² - 88"], 57:["2⁶ - 7","8² - 7","7² + 8"], 58:["6² + 22","12² - 86","9² - 23"], 59:["7² + 10","9² - 22","10² - 41"], 60:["4³ - 4","11² - 61","8² - 4"], 61:["5² + 36","10² - 39","12² - 83"], 62:["2⁶ - 2","8² - 2","7² + 13"], 63:["6² + 27","12² - 81","9² - 18"], 64:["7² + 15","9² - 17","10² - 36"], 65:["4³ + 1","11² - 56","8² + 1"], 66:["5³ - 59","10² - 34","12² - 78"], 67:["2⁷ - 61","8² + 3","7² + 18"], 68:["6² + 32","12² - 76","9² - 13"], 69:["7² + 20","9² - 12","10² - 31"], 70:["4³ + 6","11² - 51","8² + 6"], 71:["5² + 46","10² - 29","12² - 73"], 72:["2⁶ + 8","8² + 8","7² + 23"], 73:["6² + 37","12² - 71","9² - 8"], 74:["7² + 25","9² - 7","10² - 26"], 75:["4³ + 11","11² - 46","8² + 11"]
+
+};
+
+let historico = JSON.parse(localStorage.getItem("bingoPotencias")) || [];
+
+atualizarContador();
+
+function sortear(){
+
+    if(historico.length >= 75){
+        alert("Todos os números já foram sorteados!");
+        return;
+    }
+
+    let numero;
+
+    do{
+        numero = Math.floor(Math.random()*75)+1;
+    }
+    while(historico.some(item => item.resultado === numero));
+
+    const lista = operacoes[numero];
+
+    const operacao =
+    lista[Math.floor(Math.random()*lista.length)];
+
+    document.getElementById("operacao").innerHTML =
+    operacao;
+
+    falarOperacao(operacao);
+
+    historico.push({
+        resultado:numero,
+        operacao:operacao
+    });
+
+    localStorage.setItem(
+        "bingoPotencias",
+        JSON.stringify(historico)
+    );
+
+    atualizarContador();
+}
+
+function limpar(){
+
+    historico = [];
+
+    localStorage.removeItem("bingoPotencias");
+
+    document.getElementById("operacao").innerHTML =
+    "Clique em Sortear";
+
+    atualizarContador();
+}
+
+function atualizarContador(){
+
+    document.getElementById("contador").innerHTML =
+    "Sorteados: " + historico.length + " / 75";
+}
+
+function abrirResultados(){
+
+    window.open("resultados.html","_blank");
+}
+
+function falarOperacao(texto){ let textoFalado = texto .replaceAll("²"," ao quadrado ") .replaceAll("³"," ao cubo ") .replaceAll("⁴"," elevado a quatro ") .replaceAll("⁵"," elevado a cinco ") .replaceAll("⁶"," elevado a seis ") .replaceAll("⁷"," elevado a sete ") .replaceAll("+"," mais ") .replaceAll("-"," menos "); const fala = new SpeechSynthesisUtterance(textoFalado); fala.lang = "pt-BR"; fala.rate = 0.9; fala.pitch = 1; speechSynthesis.cancel(); speechSynthesis.speak(fala); }
+
+</script>
+
+</body>
+</html>
+
